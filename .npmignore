@@ -1,0 +1,7 @@
+src/
+tsconfig.json
+.git/
+.github/
+*.test.ts
+coverage/
+.DS_Store

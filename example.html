@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Accessibility Tool Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .results {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 5px;
+        }
+        .issue {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-left: 4px solid #ccc;
+        }
+        .issue.critical { border-color: #d32f2f; }
+        .issue.serious { border-color: #f57c00; }
+        .issue.moderate { border-color: #fbc02d; }
+        .issue.minor { border-color: #388e3c; }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Accessibility Tool Demo</h1>
+
+    <p>This page intentionally contains accessibility issues for demonstration purposes.</p>
+
+    <div id="test-content">
+        <!-- Missing alt text -->
+        <img src="test.jpg">
+
+        <!-- Missing label -->
+        <input type="text" placeholder="Name">
+
+        <!-- Empty link -->
+        <a href="#"></a>
+
+        <!-- Empty button -->
+        <button></button>
+    </div>
+
+    <button onclick="runCheck()">Run Accessibility Check</button>
+
+    <div id="results" class="results" style="display:none;">
+        <h2>Results</h2>
+        <div id="summary"></div>
+        <div id="issues"></div>
+    </div>
+
+    <script type="module">
+        // This example assumes the built version is available
+        // In a real scenario, you would import from the npm package
+
+        window.runCheck = function() {
+            // Simulated result for demo purposes
+            const result = {
+                passed: false,
+                summary: {
+                    total: 4,
+                    critical: 2,
+                    serious: 1,
+                    moderate: 1,
+                    minor: 0
+                },
+                issues: [
+                    {
+                        severity: 'critical',
+                        type: 'missing-alt-text',
+                        message: 'Image is missing alt attribute',
+                        element: '<img src="test.jpg">',
+                        suggestion: 'Add an alt attribute to describe the image'
+                    },
+                    {
+                        severity: 'critical',
+                        type: 'missing-form-label',
+                        message: 'Form input is missing a label',
+                        element: '<input type="text">',
+                        suggestion: 'Add a <label> element or aria-label'
+                    },
+                    {
+                        severity: 'serious',
+                        type: 'empty-link',
+                        message: 'Link has no accessible text',
+                        element: '<a href="#">',
+                        suggestion: 'Add descriptive text content'
+                    },
+                    {
+                        severity: 'moderate',
+                        type: 'empty-button',
+                        message: 'Button has no accessible text',
+                        element: '<button>',
+                        suggestion: 'Add descriptive text content'
+                    }
+                ]
+            };
+
+            displayResults(result);
+        };
+
+        function displayResults(result) {
+            const resultsDiv = document.getElementById('results');
+            const summaryDiv = document.getElementById('summary');
+            const issuesDiv = document.getElementById('issues');
+
+            summaryDiv.innerHTML = `
+                <h3>Summary</h3>
+                <p>Total Issues: ${result.summary.total}</p>
+                <p>Critical: ${result.summary.critical} | Serious: ${result.summary.serious} |
+                   Moderate: ${result.summary.moderate} | Minor: ${result.summary.minor}</p>
+            `;
+
+            issuesDiv.innerHTML = '<h3>Issues</h3>';
+            result.issues.forEach(issue => {
+                const issueDiv = document.createElement('div');
+                issueDiv.className = `issue ${issue.severity}`;
+                issueDiv.innerHTML = `
+                    <strong>[${issue.severity.toUpperCase()}] ${issue.message}</strong><br>
+                    Element: <code>${issue.element}</code><br>
+                    Suggestion: ${issue.suggestion}
+                `;
+                issuesDiv.appendChild(issueDiv);
+            });
+
+            resultsDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
